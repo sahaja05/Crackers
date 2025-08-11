@@ -1,0 +1,151 @@
+payload/response:
+    {
+        RequestObject?: string;
+        ResponseObject?: string;
+        ResponseMessage?: string;
+        StatusCode: HttpStatusCode;
+        Filter?: {
+                    [key: string]: string,
+                 }
+        TransactionUser?: string; (Default = SYSTEM)
+    }
+
+------------------------------------------------------------------------------------------------
+Controller: /userinfo
+Route: "/"
+Returns:
+    view:
+        AppHeader
+        input for mobile no
+            it in card
+            centered
+        submit
+
+-----------------------------------------------------------------------------------------------
+Controller: /userinfo
+Route: "/write"
+Payload:
+    {
+        RequestObject?: {
+                            UID: string | null;
+                            MobileNumber: string;
+                            Address?: string;
+                            CreatedDate?: null;
+                            CreatedBy?: null;
+                            UpdatedDate?: null;
+                            UpdatedBy?: null;
+                            JsonData?: null;
+                        },
+        ResponseObject?: null,
+        ResponseMessage?: null,
+        StatusCode: 200,
+        Filter?: null,
+        TransactionUser?: SYSTEM,
+    }
+
+Returns:
+    ResponseObject: {
+        UID: string;
+        MobileNumber: string;
+        Address?: string;
+        CreatedDate?: string;
+        CreatedBy?: string;
+        UpdatedDate?: string;
+        UpdatedBy?: string;
+        JsonData?: string;
+    },
+    ResponseMessage:
+        200 -> "Updated Successfully"
+        201 -> "Inserted Successfully"
+        401 -> "un Authorized"
+        403 -> "Invalid Input"
+        404 -> "not found"
+        500 -> "internal server Error"
+
+-----------------------------------------------------------------------------------------------------
+Controller: /userinfo
+Route: "/readList"
+Payload:
+Returns:
+    ResponseObject: [{
+        UID: string;
+        MobileNumber: string;
+        Address?: string;
+        CreatedDate?: string;
+        CreatedBy?: string;
+        UpdatedDate?: string;
+        UpdatedBy?: string;
+        JsonData?: string;
+    }],
+    ResponseMessage:
+        200 -> "Fetched Successfully"
+        401 -> "un Authorized"
+        404 -> "Not found"
+        500 -> "internal server Error"
+
+-----------------------------------------------------------------------------------------------------
+Controller: /userinfo
+Route: "/read"
+Payload:
+    {
+        RequestObject?: null,
+        ResponseObject?: null,
+        ResponseMessage?: null,
+        StatusCode: 200,
+        Filter: {
+            "Uid": "UID VALUE", // or
+            "MobileNumber": "Number", // or , all
+        },
+        TransactionUser?: USER_UID,
+    }
+Returns:
+    ResponseObject: [{
+        UID: string;
+        MobileNumber: string;
+        Address?: string;
+        CreatedDate?: string;
+        CreatedBy?: string;
+        UpdatedDate?: string;
+        UpdatedBy?: string;
+        JsonData?: string;
+    }],
+    ResponseMessage:
+        200 -> "Fetched Successfully"
+        401 -> "un Authorized"
+        404 -> "Not found"
+        500 -> "internal server Error"
+-----------------------------------------------------------------------------------------------------
+Controller: /products
+Route: "/list"
+Payload:
+    {
+        RequestObject?: null,
+        ResponseObject?: null,
+        ResponseMessage?: null,
+        StatusCode: 200,
+        Filter?: {
+            "Any Column": "Column Value",
+        },
+        TransactionUser?: USER_UID,
+    }
+Returns:
+    ResponseObject: [{
+        UID: string;
+        Title: string;
+        Description: string;
+        Quantity: string;
+        PerUnitCost: string;
+        DefaultDiscount: string;
+        Image: string;
+        AvailableQuantity: string; // Product Quantity - sum of Quantity for this product in Orders Table
+        CreatedDate?: string;
+        CreatedBy?: string;
+        UpdatedDate?: string;
+        UpdatedBy?: string;
+        JsonData?: string;
+    }],
+    ResponseMessage:
+        200 -> "Fetched Successfully"
+        401 -> "un Authorized"
+        404 -> "Not found"
+        500 -> "internal server Error"
